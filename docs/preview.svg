@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="taBg" x1="0" y1="0" x2="640" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1322"/>
+      <stop offset="0.55" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#11162A"/>
+    </linearGradient>
+    <radialGradient id="taGlowA" cx="0.13" cy="0.12" r="0.65">
+      <stop offset="0" stop-color="#3C7BFF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3C7BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="taGlowB" cx="0.9" cy="0.82" r="0.58">
+      <stop offset="0" stop-color="#FFAE45" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#FFAE45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="taPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172235"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="taPanelHi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A2944"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="taBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5685FF"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="taGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE18A"/>
+      <stop offset="1" stop-color="#FFA33A"/>
+    </linearGradient>
+    <linearGradient id="taTextMuted" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6B7895"/>
+      <stop offset="1" stop-color="#53627F"/>
+    </linearGradient>
+    <linearGradient id="taTextBright" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2F7FF"/>
+      <stop offset="1" stop-color="#B8CCFF"/>
+    </linearGradient>
+    <linearGradient id="taCursor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8FBFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#F8FBFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="300" rx="24" fill="url(#taBg)"/>
+  <rect width="640" height="300" rx="24" fill="url(#taGlowA)"/>
+  <rect width="640" height="300" rx="24" fill="url(#taGlowB)"/>
+  <rect x="0.75" y="0.75" width="638.5" height="298.5" rx="23.25" fill="none" stroke="#D8E5FF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Panel 1: suggestion in the composer placeholder -->
+  <rect x="30" y="38" width="174" height="224" rx="20" fill="url(#taPanel)" stroke="#B8CCFF" stroke-opacity="0.14"/>
+  <circle cx="50" cy="60" r="7" fill="url(#taBlue)"/>
+  <rect x="68" y="55" width="67" height="10" rx="5" fill="#D5E1F8" fill-opacity="0.46"/>
+  <rect x="67" y="76" width="88" height="8" rx="4" fill="#6D7E9C" fill-opacity="0.58"/>
+  <!-- conversation bubbles -->
+  <rect x="112" y="103" width="73" height="27" rx="13.5" fill="url(#taBlue)" fill-opacity="0.9"/>
+  <rect x="127" y="110" width="43" height="5.5" rx="2.75" fill="#EAF6FF" fill-opacity="0.88"/>
+  <rect x="137" y="120" width="34" height="4.5" rx="2.25" fill="#EAF6FF" fill-opacity="0.58"/>
+  <circle cx="51" cy="151" r="9" fill="#1D2C47"/>
+  <rect x="67" y="146" width="70" height="6" rx="3" fill="#A9BAD8" fill-opacity="0.7"/>
+  <rect x="67" y="158" width="48" height="5" rx="2.5" fill="#7184A5" fill-opacity="0.65"/>
+  <!-- composer card with suggestion -->
+  <rect x="45" y="179" width="144" height="55" rx="15" fill="#0C1321" stroke="#7FA8FF" stroke-opacity="0.36"/>
+  <path d="M59 197.5 62.1 204.9 69.5 208 62.1 211.1 59 218.5 55.9 211.1 48.5 208 55.9 204.9Z" fill="url(#taGold)"/>
+  <rect x="76" y="198" width="72" height="7" rx="3.5" fill="url(#taTextMuted)"/>
+  <rect x="76" y="211" width="46" height="7" rx="3.5" fill="url(#taTextMuted)" fill-opacity="0.74"/>
+  <rect x="154" y="195" width="25" height="20" rx="5" fill="#213252" stroke="#9DBBFF" stroke-opacity="0.46"/>
+  <path d="M161 205h10m-4-4 4 4-4 4" fill="none" stroke="#E7F1FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51" cy="244" r="4" fill="#6D7E9C" fill-opacity="0.7"/>
+  <circle cx="64" cy="244" r="4" fill="#6D7E9C" fill-opacity="0.42"/>
+  <circle cx="160" cy="244" r="8" fill="url(#taBlue)"/>
+  <path d="M156.5 244h7m-3-3.5 3.5 3.5-3.5 3.5" fill="none" stroke="#F5FAFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Arrow 1 -->
+  <path d="M213 150h20m-7-7 7 7-7 7" fill="none" stroke="#7E96BE" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Panel 2: double-tap Tab, generating -->
+  <rect x="240" y="38" width="160" height="224" rx="20" fill="url(#taPanelHi)" stroke="#9DBBFF" stroke-opacity="0.22"/>
+  <!-- two keycaps -->
+  <rect x="268" y="63" width="47" height="42" rx="11" fill="#213556" stroke="#B8D2FF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="325" y="63" width="47" height="42" rx="11" fill="#213556" stroke="#B8D2FF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="278" y="72" width="27" height="24" rx="6" fill="#17263F"/>
+  <rect x="335" y="72" width="27" height="24" rx="6" fill="#17263F"/>
+  <path d="M287 84h9m-3.5-4 4 4-4 4M344 84h9m-3.5-4 4 4-4 4" fill="none" stroke="#E8F3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M296 116h48" stroke="#FFB953" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+  <circle cx="320" cy="139" r="17" fill="none" stroke="#3B4F73" stroke-width="4"/>
+  <path d="M320 122a17 17 0 0 1 14.7 8.5" fill="none" stroke="url(#taBlue)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="320" cy="139" r="3.5" fill="#9ED8FF"/>
+  <!-- generating composer -->
+  <rect x="255" y="179" width="130" height="55" rx="15" fill="#0C1321" stroke="#7FA8FF" stroke-opacity="0.28"/>
+  <rect x="271" y="199" width="65" height="7" rx="3.5" fill="#8296B8" fill-opacity="0.52"/>
+  <rect x="341" y="199" width="7" height="7" rx="3.5" fill="#8296B8" fill-opacity="0.3"/>
+  <rect x="352" y="199" width="7" height="7" rx="3.5" fill="#8296B8" fill-opacity="0.3"/>
+  <rect x="271" y="213" width="42" height="6" rx="3" fill="#5C6F90" fill-opacity="0.42"/>
+
+  <!-- Arrow 2 -->
+  <path d="M408 150h20m-7-7 7 7-7 7" fill="none" stroke="#7E96BE" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Panel 3: auto-filled suggestion, ready to edit -->
+  <rect x="435" y="38" width="175" height="224" rx="20" fill="url(#taPanel)" stroke="#FFD184" stroke-opacity="0.22"/>
+  <circle cx="456" cy="60" r="7" fill="url(#taGold)"/>
+  <rect x="474" y="55" width="71" height="10" rx="5" fill="#F6F9FF" fill-opacity="0.72"/>
+  <rect x="473" y="76" width="94" height="8" rx="4" fill="#7C8DAD" fill-opacity="0.58"/>
+  <rect x="516" y="103" width="73" height="27" rx="13.5" fill="url(#taBlue)" fill-opacity="0.72"/>
+  <rect x="531" y="110" width="43" height="5.5" rx="2.75" fill="#EAF6FF" fill-opacity="0.74"/>
+  <rect x="541" y="120" width="34" height="4.5" rx="2.25" fill="#EAF6FF" fill-opacity="0.48"/>
+  <circle cx="456" cy="151" r="9" fill="#1D2C47"/>
+  <rect x="472" y="146" width="72" height="6" rx="3" fill="#A9BAD8" fill-opacity="0.68"/>
+  <rect x="472" y="158" width="50" height="5" rx="2.5" fill="#7184A5" fill-opacity="0.62"/>
+  <!-- filled composer: brighter text, caret, gold accent -->
+  <rect x="450" y="179" width="145" height="55" rx="15" fill="#0D1525" stroke="#FFD184" stroke-opacity="0.72" stroke-width="1.5"/>
+  <path d="M464 197.5 467.1 204.9 474.5 208 467.1 211.1 464 218.5 460.9 211.1 453.5 208 460.9 204.9Z" fill="url(#taGold)"/>
+  <rect x="482" y="196" width="51" height="8" rx="4" fill="url(#taTextBright)"/>
+  <rect x="482" y="210" width="63" height="8" rx="4" fill="url(#taTextBright)" fill-opacity="0.9"/>
+  <rect x="549" y="196" width="2.6" height="22" rx="1.3" fill="url(#taCursor)"/>
+  <circle cx="458" cy="247" r="4" fill="#7D8FAD" fill-opacity="0.58"/>
+  <circle cx="472" cy="247" r="4" fill="#7D8FAD" fill-opacity="0.34"/>
+  <!-- check badge -->
+  <circle cx="576" cy="247" r="10" fill="#1E8A6A"/>
+  <path d="m571.5 247 3 3 6-6" fill="none" stroke="#ECFFF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Think Ahead",
+    "description": "A likely next message appears inside the composer after each completed assistant reply. Press Tab to fill it without sending; double-tap Tab within 500 ms to clear it, show “Generating the next line…”, and auto-fill a new suggestion. Extra token cost: every suggestion and every replacement is a separate model request using the session's latest reply model (falling back to the host default), so it consumes tokens and may add cost. The request includes only recent conversation excerpts needed for the suggestion; drafts are never overwritten, and turning the plugin off stops the placeholder suggestions and model calls.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="thinkAheadBubble" x1="6" y1="8" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C7DFF"/>
+      <stop offset="1" stop-color="#39BFFF"/>
+    </linearGradient>
+    <linearGradient id="thinkAheadSpark" x1="23" y1="4" x2="33" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#FFA63D"/>
+    </linearGradient>
+  </defs>
+  <path d="M18.4 7.6H10.7A5.6 5.6 0 0 0 5.1 13.2v6.3a5.6 5.6 0 0 0 5.6 5.6h2.1v4.7a1 1 0 0 0 1.63.78l5.42-5.48h.7a5.6 5.6 0 0 0 5.18-3.45" fill="none" stroke="url(#thinkAheadBubble)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10.8" cy="16.4" r="1.65" fill="#EAF6FF"/>
+  <circle cx="15.9" cy="16.4" r="1.65" fill="#EAF6FF"/>
+  <circle cx="21" cy="16.4" r="1.65" fill="#EAF6FF" opacity="0.72"/>
+  <path d="M27.5 3.7 29.35 8.55 34.2 10.4 29.35 12.25 27.5 17.1 25.65 12.25 20.8 10.4 25.65 8.55Z" fill="url(#thinkAheadSpark)" stroke="#FFF4D1" stroke-width="0.75" stroke-linejoin="round"/>
+</svg>

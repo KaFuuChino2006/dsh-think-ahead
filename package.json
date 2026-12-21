@@ -1,0 +1,61 @@
+{
+  "name": "dsh-think-ahead",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 聊天框插件：每次 AI 回复结束后在输入框内联提示下一句候选。按 Tab 填入，双击 Tab 换一句。每次生成候选都会额外消耗 token。",
+  "type": "module",
+  "license": "MIT",
+  "author": "KaFuuChino2006",
+  "homepage": "https://github.com/KaFuuChino2006/dsh-think-ahead#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KaFuuChino2006/dsh-think-ahead.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KaFuuChino2006/dsh-think-ahead/issues"
+  },
+  "main": "index.js",
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node --test test/host.test.mjs test/client.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "locale/*.json",
+    "docs",
+    "assets/icon-180.png",
+    "icon.svg"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "think-ahead",
+    "next-message-suggestion",
+    "conversation-assist"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
