@@ -33,7 +33,7 @@ if (age < MIN_AGE_MS) {
   process.exit(2);
 }
 
-const existing = gh(['pr', 'list', '--repo', UPSTREAM, '--head', `${FORK_OWNER}:${BRANCH}`, '--state', 'open', '--json', 'number,url'], { json: true });
+const existing = gh(['pr', 'list', '--repo', UPSTREAM, '--head', BRANCH, '--state', 'open', '--json', 'number,url'], { json: true });
 if (existing.length) {
   console.log(`已存在待审核的 PR：${existing[0].url}`);
   process.exit(0);
@@ -45,25 +45,34 @@ if (!fork.fork || fork.parent?.full_name !== UPSTREAM) {
 }
 
 const baseSha = gh(['api', `repos/${UPSTREAM}/branches/main`, '--jq', '.commit.sha']);
-let branchReady = false;
+let branchExists = false;
 try {
-  gh(['api', '--method', 'POST', `repos/${FORK_REPO}/git/refs`, '-f', `ref=refs/heads/${BRANCH}`, '-f', `sha=${baseSha}`]);
-  branchReady = true;
+  gh(['api', `repos/${FORK_REPO}/git/ref/heads/${BRANCH}`], { json: true });
+  branchExists = true;
 } catch {
-  // 分支可能来自上一次尝试，重置到最新的 upstream main。
-  gh(['api', '--method', 'PATCH', `repos/${FORK_REPO}/git/refs/heads/${BRANCH}`, '-f', `sha=${baseSha}`, '-F', 'force=true']);
-  branchReady = true;
+  // 分支不存在时，从最新的 upstream main 创建。
+  gh(['api', '--method', 'POST', `repos/${FORK_REPO}/git/refs`, '-f', `ref=refs/heads/${BRANCH}`, '-f', `sha=${baseSha}`]);
 }
-if (!branchReady) throw new Error('无法准备 fork 分支');
 
 const content = fs.readFileSync(ENTRY_FILE, 'utf8');
 const encoded = Buffer.from(content, 'utf8').toString('base64');
-gh([
+let entrySha = '';
+if (branchExists) {
+  try {
+    const oldEntry = gh(['api', `repos/${FORK_REPO}/contents/${ENTRY_PATH}?ref=${BRANCH}`], { json: true });
+    entrySha = oldEntry.sha || '';
+  } catch {
+    // 现有分支还没有收录条目，正常新增即可。
+  }
+}
+const putArgs = [
   'api', '--method', 'PUT', `repos/${FORK_REPO}/contents/${ENTRY_PATH}`,
   '-f', 'message=收录 KaFuuChino2006/dsh-think-ahead',
   '-f', `content=${encoded}`,
   '-f', `branch=${BRANCH}`,
-]);
+];
+if (entrySha) putArgs.push('-f', `sha=${entrySha}`);
+gh(putArgs);
 
 const body = [
   '收录 **Think Ahead（先想一步）**：在 DeepSeek Harness 聊天输入框内联提示下一句候选。',
