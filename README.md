@@ -39,13 +39,13 @@ Think Ahead（先想一步）是 DeepSeek Harness 的聊天框插件。每次 AI
 
 ## 兼容性
 
-- 已在 **DeepSeek Harness Desktop 0.3.0-rc.4（Windows）** 上实机验证：占位符候选、单击 `Tab` 填入、双击 `Tab` 换一句、自动填入，以及草稿保护。
+- 已在 **DeepSeek Harness 0.4.1-alpha.2（Windows，Web GUI）** 上实测验证：占位符候选、单击 `Tab` 填入、双击 `Tab` 换一句、自动填入，以及草稿保护。新版本改用不可变键序 + 键值节点存储的会话快照，插件已适配，同时保留对 `0.3.x` 旧版 `ChatView.legacy.nodes` 的兼容。
 - `package.json` 声明 `engines.dsh >=0.3.0-rc.4`；依赖 DSH 的 `conversation.input.placeholder`、`conversation.composer.dock` 槽位与 `ctx.llm.stream()`，升级 DSH 后如接口变更可能需要适配。
 - 仅使用 Host 同源路由与客户端槽位，无原生二进制、无外部服务、无遥测。
 
 ## 安装
 
-1. 从 [Releases](https://github.com/KaFuuChino2006/dsh-think-ahead/releases) 下载 `dsh-think-ahead-1.0.0.tgz`，作为本地 bundle 安装到 DSH Desktop profile；插件市场上架后也可以直接在 dsh-market 中搜索 **Think Ahead / 先想一步** 安装。
+1. 从 [Releases](https://github.com/KaFuuChino2006/dsh-think-ahead/releases) 下载 `dsh-think-ahead-1.0.1.tgz`，作为本地 bundle 安装到 DSH Desktop profile；插件市场上架后也可以直接在 dsh-market 中搜索 **Think Ahead / 先想一步** 安装。
 2. 如果 Harness 窗口已经打开，**刷新窗口**（`Ctrl+R`）后新客户端插件才会生效。
 3. 等待一次 AI 回复完成，即可看到输入框占位符内的候选。
 
@@ -61,7 +61,7 @@ Think Ahead（先想一步）是 DeepSeek Harness 的聊天框插件。每次 AI
 npm test
 ```
 
-测试覆盖 Host 路由校验、模型选择与流式解析，以及客户端占位符状态机、`Tab` 填入、500ms 内双击 `Tab` 换句、自动填入、取消生成与草稿保护（共 22 项，零依赖）。
+测试覆盖 Host 路由校验、模型选择与流式解析，客户端占位符状态机、`Tab` 填入、500ms 内双击 `Tab` 换句、自动填入、取消生成与草稿保护，以及新旧会话快照适配（共 25 项，零依赖）。
 
 目录：
 

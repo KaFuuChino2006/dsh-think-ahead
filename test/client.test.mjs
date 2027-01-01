@@ -116,7 +116,7 @@ function findVNode(node, predicate) {
   return null
 }
 
-function makeNodes(assistant = '请问需要我帮你做什么？') {
+function makeLegacyNodes(assistant = '请问需要我帮你做什么？') {
   return [
     {
       kind: 'user',
@@ -135,6 +135,62 @@ function makeNodes(assistant = '请问需要我帮你做什么？') {
   ]
 }
 
+function makeModernChat(assistant = '请问需要我帮你做什么？') {
+  const blocks = [{ kind: 'text', text: assistant }]
+  const assistantData = {
+    status: 'settled',
+    turn: 1,
+    step: 1,
+    time: 1000,
+    blocks,
+    finalNode: {
+      kind: 'assistant',
+      messageId: 'assistant-1',
+      seq: 2,
+      time: 1000,
+      turn: 1,
+      step: 1,
+      blocks,
+    },
+  }
+  const entries = [
+    {
+      key: 'message:user-1',
+      kind: 'user',
+      visibility: 'visible',
+      data: {
+        messageId: 'user-1',
+        seq: 1,
+        time: 900,
+        content: [{ type: 'text', text: '你好，请只回复一句：请问需要我帮你做什么？' }],
+        source: { kind: 'user' },
+      },
+    },
+    { key: 'assistant-step:1:1', kind: 'assistant-step', visibility: 'visible', data: assistantData },
+    {
+      key: 'turn-tail:1',
+      kind: 'turn-tail',
+      visibility: 'visible',
+      data: {
+        turn: 1,
+        seq: 3,
+        time: 1001,
+        closing: assistantData,
+        branchUnavailable: false,
+        tokenUsage: { routes: [{ provider: 'deepseek', model: 'deepseek-chat' }] },
+      },
+    },
+  ]
+  const store = new Map(entries.map(entry => [entry.key, entry]))
+  return {
+    order: entries.map(entry => entry.key),
+    nodes: {
+      get: key => store.get(key),
+      values: () => store.values(),
+    },
+  }
+}
+
 function createEnvironment(options = {}) {
   const {
     suggestions = [SUGGESTION],
@@ -142,7 +198,8 @@ function createEnvironment(options = {}) {
     running = false,
     removed = false,
     phase = 'plain',
-    nodes = makeNodes(),
+    nodes = null,
+    chat = nodes ? { legacy: { nodes } } : makeModernChat(),
     placeholder = PLACEHOLDER,
   } = options
   const suggestionList = Array.isArray(suggestions) ? suggestions : [suggestions]
@@ -282,10 +339,13 @@ function createEnvironment(options = {}) {
     },
   }
 
-  const conversation = { views: new Map([['chat', { legacy: { nodes } }]]) }
+  const conversation = { views: new Map([['chat', chat]]) }
+  const selectedSnapshots = []
   const useConversation = selector => {
     useSlot('selector')
-    return selector(conversation)
+    const selected = selector(conversation)
+    selectedSnapshots.push(selected)
+    return selected
   }
   const useSession = selector => {
     useSlot('selector')
@@ -572,6 +632,7 @@ function createEnvironment(options = {}) {
       otherButton,
     },
     document: doc,
+    selectedSnapshots,
     requests,
     draftCalls,
     registrations,
@@ -908,5 +969,70 @@ test('keeps the original placeholder when the suggestion service fails', async (
   const event = env.keydown({ key: 'Tab' })
   assert.equal(event.defaultPrevented, false)
   assert.equal(env.draftCalls.length, 0)
+  env.unmount()
+})
+
+test('still accepts the legacy 0.3.x chat snapshot', async () => {
+  const env = createEnvironment({ nodes: makeLegacyNodes('旧版回复') })
+  await settle()
+  assert.equal(env.requests.length, 1)
+  assert.deepEqual(env.requests[0].body.messages, [
+    { role: 'user', content: '你好，请只回复一句：请问需要我帮你做什么？' },
+    { role: 'assistant', content: '旧版回复' },
+  ])
+  assert.equal(env.requests[0].body.provider, 'deepseek')
+  assert.equal(env.requests[0].body.model, 'deepseek-chat')
+  assert.equal(env.root?.attrs['data-status'], 'ready')
+  env.unmount()
+})
+
+test('keeps the projected 0.4.1 snapshot referentially stable across renders', async () => {
+  const env = createEnvironment()
+  await settle()
+  assert.ok(env.selectedSnapshots.length >= 2)
+  const first = env.selectedSnapshots[0]
+  assert.ok(Array.isArray(first))
+  assert.ok(env.selectedSnapshots.every(snapshot => snapshot === first))
+  env.unmount()
+})
+
+test('uses the latest attributed route and ignores hidden or unfinished steps', async () => {
+  const chat = makeModernChat('最终答案')
+  const visible = chat.nodes.get('assistant-step:1:1')
+  const tail = chat.nodes.get('turn-tail:1')
+  const hidden = {
+    key: 'assistant-step:hidden',
+    kind: 'assistant-step',
+    visibility: 'hidden',
+    data: {
+      ...visible.data,
+      blocks: [{ kind: 'tool-call', id: 'tool-1' }],
+      finalNode: { ...visible.data.finalNode, messageId: 'hidden', seq: 20 },
+    },
+  }
+  const running = {
+    key: 'assistant-step:running',
+    kind: 'assistant-step',
+    visibility: 'visible',
+    data: { status: 'running', turn: 2, step: 1, time: 1100, blocks: [{ kind: 'text', text: '未完成' }] },
+  }
+  tail.data.tokenUsage.routes = [
+    { provider: 'deepseek', model: 'deepseek-chat' },
+    { provider: 'codex', model: 'gpt-5' },
+  ]
+  for (const extra of [hidden, running]) {
+    chat.order.push(extra.key)
+    chat.nodes.get = ((get) => key => (key === extra.key ? extra : get(key)))(chat.nodes.get)
+  }
+
+  const env = createEnvironment({ chat })
+  await settle()
+  assert.equal(env.requests.length, 1)
+  assert.deepEqual(env.requests[0].body.messages, [
+    { role: 'user', content: '你好，请只回复一句：请问需要我帮你做什么？' },
+    { role: 'assistant', content: '最终答案' },
+  ])
+  assert.equal(env.requests[0].body.provider, 'codex')
+  assert.equal(env.requests[0].body.model, 'gpt-5')
   env.unmount()
 })

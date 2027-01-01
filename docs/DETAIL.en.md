@@ -14,7 +14,8 @@
 
 ## Compatibility and implementation
 
-- Verified on DeepSeek Harness Desktop 0.3.0-rc.4 on Windows: inline placeholder candidate, `Tab` fill, double-`Tab` replacement, auto-fill, and draft protection.
+- Verified on DeepSeek Harness 0.4.1-alpha.2 on Windows (web GUI): inline placeholder candidate, `Tab` fill, double-`Tab` replacement, auto-fill, and draft protection.
+- Adapts to the 0.4.x conversation snapshot: reads user messages and `assistant-step` nodes from the keyed `nodes` store in `ChatSnapshot.order`, and takes the latest provider/model attribution from `turn-tail` usage routes while ignoring hidden nodes and unfinished steps. The legacy `ChatView.legacy.nodes` shape still works.
 - Relies on the `conversation.input.placeholder` and `conversation.composer.dock` slots plus `ctx.llm.stream()`.
 - The host registers only the same-origin route `/think-ahead/api/suggest`; no native binaries, external services, or telemetry.
 - Only recent conversation excerpts from the current session are read for suggestions; other sessions and local files are not read. Closing, refreshing, switching sessions, or typing cancels an in-flight request.

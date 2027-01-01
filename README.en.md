@@ -39,13 +39,13 @@ This is the most important thing to know about the plugin:
 
 ## Compatibility
 
-- Verified on **DeepSeek Harness Desktop 0.3.0-rc.4 on Windows**: inline placeholder candidate, single-`Tab` fill, double-`Tab` replacement, auto-fill, and draft protection.
+- Verified on **DeepSeek Harness 0.4.1-alpha.2 on Windows (web GUI)**: inline placeholder candidate, single-`Tab` fill, double-`Tab` replacement, auto-fill, and draft protection. The plugin adapts to the new immutable-order, keyed-node conversation snapshot while retaining compatibility with the legacy `ChatView.legacy.nodes` shape from `0.3.x`.
 - `package.json` declares `engines.dsh >=0.3.0-rc.4`. It relies on the `conversation.input.placeholder` and `conversation.composer.dock` slots and `ctx.llm.stream()`; future DSH releases may require updates if those interfaces change.
 - Pure Host same-origin route + client slots. No native binaries, external services, or telemetry.
 
 ## Install
 
-1. Download `dsh-think-ahead-1.0.0.tgz` from [Releases](https://github.com/KaFuuChino2006/dsh-think-ahead/releases) and install it as a local bundle into your DSH Desktop profile. Once listed, you can also install it by searching **Think Ahead / 先想一步** in the DSH plugin market (dsh-market).
+1. Download `dsh-think-ahead-1.0.1.tgz` from [Releases](https://github.com/KaFuuChino2006/dsh-think-ahead/releases) and install it as a local bundle into your DSH Desktop profile. Once listed, you can also install it by searching **Think Ahead / 先想一步** in the DSH plugin market (dsh-market).
 2. If the Harness window is already open, **refresh it** (`Ctrl+R`) so the new client plugin loads.
 3. Wait for an assistant reply to finish; the suggestion appears in the composer placeholder.
 
@@ -61,7 +61,7 @@ This is the most important thing to know about the plugin:
 npm test
 ```
 
-The zero-dependency suite covers host route validation, model selection, and stream parsing, plus the client placeholder state machine, `Tab` fill, double-`Tab` replacement within 500 ms, auto-fill, cancellation, and draft protection (22 tests).
+The zero-dependency suite covers host route validation, model selection, and stream parsing; the client placeholder state machine, `Tab` fill, double-`Tab` replacement within 500 ms, auto-fill, cancellation, and draft protection; and compatibility with both new and legacy conversation snapshots (25 tests).
 
 Layout:
 

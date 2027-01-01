@@ -53,6 +53,10 @@ try {
   // 分支不存在时，从最新的 upstream main 创建。
   gh(['api', '--method', 'POST', `repos/${FORK_REPO}/git/refs`, '-f', `ref=refs/heads/${BRANCH}`, '-f', `sha=${baseSha}`]);
 }
+if (branchExists) {
+  // 已合并过的旧分支会落后于 upstream main；先对齐基线，避免后续更新携带旧差异。
+  gh(['api', '--method', 'PATCH', `repos/${FORK_REPO}/git/refs/heads/${BRANCH}`, '-f', `sha=${baseSha}`, '-F', 'force=true']);
+}
 
 const content = fs.readFileSync(ENTRY_FILE, 'utf8');
 const encoded = Buffer.from(content, 'utf8').toString('base64');
@@ -78,8 +82,8 @@ const body = [
   '收录 **Think Ahead（先想一步）**：在 DeepSeek Harness 聊天输入框内联提示下一句候选。',
   '',
   '- 仓库：https://github.com/KaFuuChino2006/dsh-think-ahead',
-  '- 发布包：https://github.com/KaFuuChino2006/dsh-think-ahead/releases/tag/v1.0.0',
-  '- 已在 DeepSeek Harness Desktop 0.3.0-rc.4（Windows）验证，22 项自动化测试全部通过。',
+  '- 发布包：https://github.com/KaFuuChino2006/dsh-think-ahead/releases/tag/v1.0.1',
+  '- 已在 DeepSeek Harness 0.4.1-alpha.2（Windows，Web GUI）实测验证，兼容 0.4.x 新会话快照并保留 0.3.x 旧结构支持，25 项自动化测试全部通过。',
   '- 每次生成候选都会额外消耗模型 token，已在条目和中文 README 中重点说明。',
   '- 本 PR 仅新增上面的单个收录条目 YAML 文件。',
 ].join('\n');

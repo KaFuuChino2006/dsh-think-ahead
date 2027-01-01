@@ -1,6 +1,6 @@
 {
   "name": "dsh-think-ahead",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Harness 聊天框插件：每次 AI 回复结束后在输入框内联提示下一句候选。按 Tab 填入，双击 Tab 换一句。每次生成候选都会额外消耗 token。",
   "type": "module",
   "license": "MIT",

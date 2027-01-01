@@ -349,11 +349,92 @@ window.__ModuleLoader__.load({
       }
     }
 
-    const selectLegacyNodes = conversation => conversation.views.get('chat')?.legacy.nodes ?? EMPTY_NODES
+    const modernChatCache = new WeakMap()
+
+    function finalUsageRoute(data) {
+      const routes = data?.tokenUsage?.routes
+      if (!Array.isArray(routes) || routes.length === 0) return null
+      const route = routes[routes.length - 1]
+      if (!route || typeof route.provider !== 'string' || typeof route.model !== 'string') return null
+      const provider = route.provider.trim()
+      const model = route.model.trim()
+      return provider && model ? { provider, model } : null
+    }
+
+    // DSH 0.4.1 replaced ChatView.legacy.nodes with an immutable key order and
+    // a keyed node store. Project the message nodes we need onto the same
+    // compact shape used for 0.3.x, while reading provider/model attribution
+    // from the turn-tail usage footer (assistant nodes no longer carry it).
+    function normalizeModernChat(chat) {
+      if (!Array.isArray(chat.order) || !chat.nodes || typeof chat.nodes.get !== 'function') {
+        return EMPTY_NODES
+      }
+      const raw = []
+      const routesByTurn = new Map()
+      for (const key of chat.order) {
+        const node = chat.nodes.get(key)
+        if (!node || typeof node !== 'object') continue
+        if (node.kind === 'turn-tail' && node.data && typeof node.data === 'object') {
+          const route = finalUsageRoute(node.data)
+          if (route && typeof node.data.turn === 'number') routesByTurn.set(node.data.turn, route)
+        }
+        raw.push(node)
+      }
+
+      const nodes = []
+      for (const node of raw) {
+        if (node.visibility === 'hidden') continue
+        const data = node.data
+        if (!data || typeof data !== 'object') continue
+        if (node.kind === 'user' || node.kind === 'steering') {
+          nodes.push({
+            kind: 'user',
+            messageId: data.messageId,
+            seq: data.seq,
+            time: data.time,
+            content: data.content,
+          })
+          continue
+        }
+        if (node.kind !== 'assistant-step') continue
+        const final = data.finalNode
+        if (data.status === 'running' || !final || typeof final !== 'object') continue
+        const projected = {
+          kind: 'assistant',
+          messageId: final.messageId,
+          seq: final.seq,
+          time: final.time,
+          turn: final.turn ?? data.turn,
+          step: final.step ?? data.step,
+          blocks: Array.isArray(data.blocks) && data.blocks.length > 0 ? data.blocks : final.blocks,
+        }
+        if (final.requestConfig && typeof final.requestConfig === 'object') {
+          projected.requestConfig = final.requestConfig
+        } else if (final.providerMetadata && typeof final.providerMetadata === 'object') {
+          projected.providerMetadata = final.providerMetadata
+        } else {
+          const route = routesByTurn.get(projected.turn)
+          if (route) projected.requestConfig = route
+        }
+        nodes.push(projected)
+      }
+      return nodes
+    }
+
+    function selectChatNodes(conversation) {
+      const chat = conversation?.views?.get?.('chat')
+      if (!chat || typeof chat !== 'object') return EMPTY_NODES
+      if (chat.legacy && Array.isArray(chat.legacy.nodes)) return chat.legacy.nodes
+      const cached = modernChatCache.get(chat)
+      if (cached) return cached
+      const nodes = normalizeModernChat(chat)
+      modernChatCache.set(chat, nodes)
+      return nodes
+    }
 
     function InlineSuggestion(props) {
       const { sessionId, useConversation, useSession, useInput, inputActions } = props
-      const nodes = useConversation(selectLegacyNodes)
+      const nodes = useConversation(selectChatNodes)
       const running = useSession(session => session.running === true)
       const removed = useSession(session => session.removed === true)
       const draft = useInput(input => input.draft)

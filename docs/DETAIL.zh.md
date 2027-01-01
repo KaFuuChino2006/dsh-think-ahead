@@ -14,7 +14,8 @@
 
 ## 兼容与实现
 
-- 已在 DeepSeek Harness Desktop 0.3.0-rc.4（Windows）验证：占位符候选、`Tab` 填入、双击 `Tab` 换句、自动填入、草稿保护。
+- 已在 DeepSeek Harness 0.4.1-alpha.2（Windows，Web GUI）验证：占位符候选、`Tab` 填入、双击 `Tab` 换句、自动填入、草稿保护。
+- 适配 0.4.x 的会话快照：按 `ChatSnapshot.order` 的顺序读取 `nodes` 键值存储中的用户消息与 `assistant-step`，从 `turn-tail` 的用量路由取最近一次回复使用的 provider/model；忽略隐藏节点和未完成步骤。旧版 `ChatView.legacy.nodes` 仍可用。
 - 依赖 `conversation.input.placeholder`、`conversation.composer.dock` 槽位和 `ctx.llm.stream()`。
 - Host 端只注册同源路由 `/think-ahead/api/suggest`；不使用原生二进制、外部服务或遥测。
 - 只读取当前会话最近的对话片段来生成候选，不读取其他会话或本地文件；关闭、刷新、切换会话或开始输入会中止进行中的请求。
